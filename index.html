@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>PPDB SMAIT AT-TAQWA</title>
+
+<style>
+/* ===============================
+   1. RESET & GLOBAL
+================================ */
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:Arial, sans-serif;
+}
+body{
+  background:#f0f0f0;
+  scroll-behavior:smooth;
+}
+
+/* ===============================
+   2. NAVBAR
+================================ */
+nav{
+  position:sticky;
+  top:0;
+  background:#0a7c5b;
+  padding:12px 25px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  z-index:1000;
+}
+nav a{
+  color:white;
+  text-decoration:none;
+  margin-left:15px;
+  font-weight:bold;
+}
+
+/* ===============================
+   3. HEADER
+================================ */
+header{
+  background:linear-gradient(135deg,#0a7c5b,#0f9d7a);
+  color:white;
+  text-align:center;
+  padding:40px 20px;
+}
+header img{
+  width:90px;
+  margin-bottom:10px;
+}
+
+/* ===============================
+   4. IKON AKREDITASI
+================================ */
+.akreditasi{
+  margin-top:20px;
+  display:flex;
+  justify-content:center;
+}
+.badge-akre{
+  width:90px;
+  height:90px;
+  border-radius:50%;
+  background:linear-gradient(135deg,#ffd166,#f4b400);
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  font-weight:bold;
+  color:#333;
+  cursor:pointer;
+  box-shadow:0 8px 20px rgba(0,0,0,.3);
+  transition:.4s;
+}
+.badge-akre:hover{
+  transform:scale(1.1) rotate(3deg);
+}
+
+/* ===============================
+   5. MODAL / POPUP AKREDITASI
+================================ */
+.modal{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,.6);
+  display:none;
+  align-items:center;
+  justify-content:center;
+  z-index:5000;
+}
+.modal-content{
+  background:white;
+  padding:30px;
+  width:90%;
+  max-width:420px;
+  border-radius:20px;
+  text-align:center;
+  position:relative;
+  animation:zoomIn .3s;
+}
+.close-btn{
+  position:absolute;
+  top:10px;
+  right:15px;
+  font-size:28px;
+  cursor:pointer;
+}
+.nilai-besar{
+  font-size:70px;
+  font-weight:bold;
+  color:#f4b400;
+  margin:15px 0;
+}
+
+/* ===============================
+   6. SECTION
+================================ */
+section{
+  background:white;
+  margin:25px;
+  padding:30px;
+  border-radius:15px;
+  box-shadow:0 5px 15px rgba(0,0,0,.1);
+}
+section h2{
+  text-align:center;
+  color:#0a7c5b;
+  margin-bottom:15px;
+}
+
+/* ===============================
+   7. GALERI
+================================ */
+.galeri{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+  gap:15px;
+}
+.galeri img{
+  width:100%;
+  border-radius:15px;
+  transition:.4s;
+}
+.galeri img:hover{
+  transform:scale(1.05);
+}
+
+/* ===============================
+   8. FORM
+================================ */
+label{
+  font-weight:bold;
+  margin-top:12px;
+  display:block;
+}
+input, select, textarea{
+  width:100%;
+  padding:10px;
+  margin-top:5px;
+}
+.btn{
+  margin-top:20px;
+  padding:12px;
+  width:100%;
+  background:#0a7c5b;
+  color:white;
+  border:none;
+  font-size:16px;
+  cursor:pointer;
+}
+.btn:hover{
+  background:#08664b;
+}
+
+/* ===============================
+   9. DARK MODE
+================================ */
+body.dark{
+  background:#121212;
+  color:white;
+}
+body.dark section{
+  background:#1f1f1f;
+}
+body.dark .modal-content{
+  background:#1f1f1f;
+  color:white;
+}
+
+/* ===============================
+   10. ANIMASI
+================================ */
+@keyframes zoomIn{
+  from{transform:scale(.7);opacity:0}
+  to{transform:scale(1);opacity:1}
+}
+</style>
+</style>
+</head>
+
+<body>
+
+<nav>
+  <h3>SMAIT AT-TAQWA</h3>
+  <div>
+    <a href="#about">About</a>
+    <a href="#fasilitas">Fasilitas</a>
+  </div>
+</nav>
+
+<!-- GERIGI -->
+<button class="settings-btn" onclick="toggleSettings()">⚙️</button>
+<div class="settings-menu" id="settingsMenu">
+  <button onclick="toggleDark()">🌙 Dark Mode</button>
+  <button onclick="alert('PPDB SMAIT AT-TAQWA\nVersi Interaktif')">ℹ️ Tentang Web</button>
+</div>
+
+<header>
+  <img src="https://smaitattaqwabwpia.sch.id/wp-content/uploads/2024/10/favicon-smaitattaqwabwpia.png" alt="Logo SMAIT AT-TAQWA">
+  <h1>SMAIT AT-TAQWA</h1>
+  <p>Penerimaan Peserta Didik Baru</p>
+  <strong>Tahun Ajaran 2026 / 2027</strong>
+</header>
+<div class="akreditasi">
+  <div class="badge-akre" onclick="openAkre()">
+    <span class="nilai">B</span>
+    <small>Terakreditasi</small>
+  </div>
+</div>
+
+<section>
+  <img 
+    src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRQNB3kA2Xp9IsR5xZVhsqsTmkhWUM6ShGsxg&s"
+    alt="Gedung SMAIT AT-TAQWA"
+    style="
+      width:100%;
+      border-radius:15px;
+      margin-top:20px;
+      box-shadow:0 10px 25px rgba(0,0,0,0.2);
+    ">
+</section>
+<section id="about">
+  <h2>Tentang Sekolah</h2>
+  <p>
+    SMAIT AT-TAQWA adalah sekolah Islam terpadu yang mengutamakan
+    prestasi akademik, karakter Islami, dan pengembangan potensi siswa.
+  </p>
+
+  <p>
+    📍 Alamat:<br>
+    Jl. Datuk Engku Raja Lela Putera<br>
+    Pangkalan Kerinci Timur, Kab. Pelalawan, Prov. Riau
+  </p>
+
+  <button class="btn" onclick="openForm()">📝 Daftar Sekarang</button>
+</section>
+
+<section id="galeri">
+  <h2>Galeri Sekolah</h2>
+  <div class="divider"></div>
+
+  <div class="galeri">
+    <img src="images4.jpg" alt="Gedung Sekolah">
+    <img src="images2.jpg" alt="Tampak Depan">
+    <img src="images3.jpg" alt="Lingkungan Sekolah">
+  </div>
+</section>
+<section id="fasilitas">
+  <h2>Fasilitas Sekolah</h2>
+  <ul>
+    <li>✔ Ruang Kelas Nyaman</li>
+    <li>✔ Laboratorium Komputer</li>
+    <li>✔ Perpustakaan</li>
+    <li>✔ Masjid Sekolah</li>
+  </ul>
+</section>
+
+<!-- FORM POPUP -->
+<div class="modal" id="formModal">
+  <div class="modal-content">
+    <div class="close" onclick="closeForm()">✖</div>
+    <h3>Formulir Pendaftaran Siswa</h3>
+
+    <label>Nama Lengkap</label>
+    <input type="text">
+
+    <label>NISN</label>
+    <input type="number">
+
+    <label>Alamat Lengkap</label>
+    <textarea></textarea>
+
+    <label>Asal Sekolah</label>
+    <input type="text">
+
+    <label>Berprestasi?</label>
+    <select>
+      <option>Tidak</option>
+      <option>Ya</option>
+    </select>
+
+    <label>No HP Orang Tua</label>
+    <input type="tel">
+
+    <button class="btn">Kirim Pendaftaran</button>
+  </div>
+</div>
+
+<script>
+function openForm(){
+  document.getElementById("formModal").style.display="flex";
+}
+function closeForm(){
+  document.getElementById("formModal").style.display="none";
+}
+function toggleSettings(){
+  const s=document.getElementById("settingsMenu");
+  s.style.display=s.style.display==="block"?"none":"block";
+}
+function toggleDark(){
+  document.body.classList.toggle("dark");
+}
+</script>
+function openForm(){
+  document.getElementById("formModal").style.display="flex";
+}
+
+function closeForm(){
+  document.getElementById("formModal").style.display="none";
+}
+
+function toggleSettings(){
+  const s=document.getElementById("settingsMenu");
+  s.style.display=s.style.display==="block"?"none":"block";
+}
+
+function toggleDark(){
+  document.body.classList.toggle("dark");
+}
+
+
+</script>
+<div class="modal" id="akreModal" onclick="closeAkre(event)">
+  <div class="modal-content">
+    <span class="close-btn" onclick="closeAkre()">×</span>
+    <h2>Akreditasi Sekolah</h2>
+    <div class="nilai-besar">B</div>
+    <p>
+      SMAIT AT-TAQWA telah <b>TERAKREDITASI B</b> oleh
+      Badan Akreditasi Nasional Sekolah/Madrasah (BAN-S/M).
+    </p>
+    <ul>
+      <li>✅ Mutu pendidikan baik</li>
+      <li>✅ Kurikulum terstandar</li>
+      <li>✅ Sarana & prasarana memadai</li>
+      <li>✅ Tenaga pendidik kompeten</li>
+    </ul>
+    <small>Tahun Ajaran 2026 / 2027</small>
+  </div>
+</div>
+
+<script>
+function toggleDark(){
+  document.body.classList.toggle("dark");
+}
+
+function openAkre(){
+  document.getElementById("akreModal").style.display="flex";
+}
+
+function closeAkre(e){
+  if(!e || e.target.id==="akreModal"){
+    document.getElementById("akreModal").style.display="none";
+  }
+}
+</script>
+
+</body>
+</html>
